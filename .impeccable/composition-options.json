@@ -1,0 +1,43 @@
+{
+  "title": "Escolha a composição da página inicial",
+  "question": "A identidade Caderno de Marés permanece igual. O que muda aqui é quanto a foto domina a abertura e quando os dois espaços entram na história.",
+  "options": [
+    {
+      "id": "janela-cartografica",
+      "label": "Janela Cartográfica",
+      "kicker": "EQUILÍBRIO EDITORIAL",
+      "lineage": "caderno costeiro com uma grande janela panorâmica",
+      "thesis": "Texto, fotografia e rota de maré dividem o primeiro enquadramento com equilíbrio.",
+      "palette": ["#0F4562", "#F3EBDD", "#78AEB4", "#E7B59F", "#C49B62"],
+      "materials": ["papel salgado", "linha de maré", "fotografia solar"],
+      "viewport": "A fotografia ocupa centro e direita; o título fica em uma margem editorial e os dois espaços aparecem logo abaixo.",
+      "risk": "É a opção mais equilibrada, mas a foto enviada não ocupa toda a potência da abertura.",
+      "comp": "C:\\Users\\Adriano2\\Documents\\Codex\\2026-09-13\\https-www-instagram-com-eventos-santorini\\.impeccable\\mocks\\decision\\model-pick.png"
+    },
+    {
+      "id": "horizonte-continuo",
+      "label": "Horizonte Contínuo",
+      "kicker": "FOTO EM PRIMEIRO LUGAR",
+      "lineage": "panorama costeiro atravessado por uma única linha de maré",
+      "thesis": "A imagem enviada toma quase toda a tela e a interface entra como uma dobra de papel na paisagem.",
+      "palette": ["#0F4562", "#F3EBDD", "#78AEB4", "#E7B59F", "#C49B62"],
+      "materials": ["fotografia solar", "papel salgado", "carimbo em relevo"],
+      "viewport": "Hero imersivo, título e ação encaixados na borda inferior e a seção dos dois espaços já surgindo no fim da tela.",
+      "risk": "Exige recortes móveis muito bem controlados para preservar a leitura da foto.",
+      "comp": "C:\\Users\\Adriano2\\Documents\\Codex\\2026-09-13\\https-www-instagram-com-eventos-santorini\\.impeccable\\mocks\\caderno-horizonte.png"
+    },
+    {
+      "id": "duas-mares",
+      "label": "Duas Marés",
+      "kicker": "OS DOIS ESPAÇOS JÁ NA ABERTURA",
+      "lineage": "um eixo de maré conectando dois cenários complementares",
+      "thesis": "A foto principal continua dominante, enquanto uma faixa menor prova a amplitude do grupo imediatamente.",
+      "palette": ["#0F4562", "#F3EBDD", "#78AEB4", "#E7B59F", "#C49B62"],
+      "materials": ["papel salgado", "duas janelas fotográficas", "eixo cartográfico"],
+      "viewport": "Grande celebração à beira-mar à esquerda; título, rota Santorini–Quintal e segunda fotografia à direita.",
+      "risk": "É a opção mais informativa, mas também a menos minimalista no primeiro olhar.",
+      "comp": "C:\\Users\\Adriano2\\Documents\\Codex\\2026-09-13\\https-www-instagram-com-eventos-santorini\\.impeccable\\mocks\\caderno-duas-mares.png"
+    }
+  ],
+  "steer": false
+}

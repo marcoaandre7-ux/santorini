@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-13T21:15:16.4989362-03:00",
+  "title": "Design System: Grupo Santorini Eventos",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel de Algodão",
+        "canonical": "#f1e9dd",
+        "tonalRamp": [
+          "oklch(15% 0.018 78.2)",
+          "oklch(26% 0.018 78.2)",
+          "oklch(38% 0.018 78.2)",
+          "oklch(50% 0.018 78.2)",
+          "oklch(62% 0.018 78.2)",
+          "oklch(74% 0.018 78.2)",
+          "oklch(86% 0.018 78.2)",
+          "oklch(95% 0.018 78.2)"
+        ]
+      },
+      "paper-soft": {
+        "role": "neutral",
+        "displayName": "Papel Luminoso",
+        "canonical": "#f5eee4",
+        "tonalRamp": [
+          "oklch(15% 0.015 77.1)",
+          "oklch(26% 0.015 77.1)",
+          "oklch(38% 0.015 77.1)",
+          "oklch(50% 0.015 77.1)",
+          "oklch(62% 0.015 77.1)",
+          "oklch(74% 0.015 77.1)",
+          "oklch(86% 0.015 77.1)",
+          "oklch(95% 0.015 77.1)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Papel Profundo",
+        "canonical": "#e8ddcf",
+        "tonalRamp": [
+          "oklch(15% 0.022 74.1)",
+          "oklch(26% 0.022 74.1)",
+          "oklch(38% 0.022 74.1)",
+          "oklch(50% 0.022 74.1)",
+          "oklch(62% 0.022 74.1)",
+          "oklch(74% 0.022 74.1)",
+          "oklch(86% 0.022 74.1)",
+          "oklch(95% 0.022 74.1)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Azul-marinho Santorini",
+        "canonical": "#01405e",
+        "tonalRamp": [
+          "oklch(15% 0.077 237.4)",
+          "oklch(26% 0.077 237.4)",
+          "oklch(38% 0.077 237.4)",
+          "oklch(50% 0.077 237.4)",
+          "oklch(62% 0.077 237.4)",
+          "oklch(74% 0.077 237.4)",
+          "oklch(86% 0.077 237.4)",
+          "oklch(95% 0.077 237.4)"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Tinta Profunda",
+        "canonical": "#082f45",
+        "tonalRamp": [
+          "oklch(15% 0.058 238.8)",
+          "oklch(26% 0.058 238.8)",
+          "oklch(38% 0.058 238.8)",
+          "oklch(50% 0.058 238.8)",
+          "oklch(62% 0.058 238.8)",
+          "oklch(74% 0.058 238.8)",
+          "oklch(86% 0.058 238.8)",
+          "oklch(95% 0.058 238.8)"
+        ]
+      },
+      "sea-glass": {
+        "role": "secondary",
+        "displayName": "Vidro-do-mar",
+        "canonical": "#6e96a5",
+        "tonalRamp": [
+          "oklch(15% 0.049 223.1)",
+          "oklch(26% 0.049 223.1)",
+          "oklch(38% 0.049 223.1)",
+          "oklch(50% 0.049 223.1)",
+          "oklch(62% 0.049 223.1)",
+          "oklch(74% 0.049 223.1)",
+          "oklch(86% 0.049 223.1)",
+          "oklch(95% 0.049 223.1)"
+        ]
+      },
+      "sea-light": {
+        "role": "secondary",
+        "displayName": "Bruma Costeira",
+        "canonical": "#a8c1c5",
+        "tonalRamp": [
+          "oklch(15% 0.028 208.3)",
+          "oklch(26% 0.028 208.3)",
+          "oklch(38% 0.028 208.3)",
+          "oklch(50% 0.028 208.3)",
+          "oklch(62% 0.028 208.3)",
+          "oklch(74% 0.028 208.3)",
+          "oklch(86% 0.028 208.3)",
+          "oklch(95% 0.028 208.3)"
+        ]
+      },
+      "brass": {
+        "role": "tertiary",
+        "displayName": "Latão de Areia",
+        "canonical": "#b09060",
+        "tonalRamp": [
+          "oklch(15% 0.075 77.1)",
+          "oklch(26% 0.075 77.1)",
+          "oklch(38% 0.075 77.1)",
+          "oklch(50% 0.075 77.1)",
+          "oklch(62% 0.075 77.1)",
+          "oklch(74% 0.075 77.1)",
+          "oklch(86% 0.075 77.1)",
+          "oklch(95% 0.075 77.1)"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Coral de Pôr do Sol",
+        "canonical": "#d9a697",
+        "tonalRamp": [
+          "oklch(15% 0.064 37.0)",
+          "oklch(26% 0.064 37.0)",
+          "oklch(38% 0.064 37.0)",
+          "oklch(50% 0.064 37.0)",
+          "oklch(62% 0.064 37.0)",
+          "oklch(74% 0.064 37.0)",
+          "oklch(86% 0.064 37.0)",
+          "oklch(95% 0.064 37.0)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Noite Marinha",
+        "canonical": "#062c42",
+        "tonalRamp": [
+          "oklch(15% 0.058 239.6)",
+          "oklch(26% 0.058 239.6)",
+          "oklch(38% 0.058 239.6)",
+          "oklch(50% 0.058 239.6)",
+          "oklch(62% 0.058 239.6)",
+          "oklch(74% 0.058 239.6)",
+          "oklch(86% 0.058 239.6)",
+          "oklch(95% 0.058 239.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco Salino",
+        "canonical": "#fffdf8",
+        "tonalRamp": [
+          "oklch(15% 0.007 88.6)",
+          "oklch(26% 0.007 88.6)",
+          "oklch(38% 0.007 88.6)",
+          "oklch(50% 0.007 88.6)",
+          "oklch(62% 0.007 88.6)",
+          "oklch(74% 0.007 88.6)",
+          "oklch(86% 0.007 88.6)",
+          "oklch(95% 0.007 88.6)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Coral de Alerta",
+        "canonical": "#ffd6cc",
+        "tonalRamp": [
+          "oklch(15% 0.048 34.0)",
+          "oklch(26% 0.048 34.0)",
+          "oklch(38% 0.048 34.0)",
+          "oklch(50% 0.048 34.0)",
+          "oklch(62% 0.048 34.0)",
+          "oklch(74% 0.048 34.0)",
+          "oklch(86% 0.048 34.0)",
+          "oklch(95% 0.048 34.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Headline do hero; grande, estreita e editorial."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos principais que abrem as seções."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos dos espaços e chamadas editoriais intermediárias."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explicação, apoio e conteúdo operacional."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navegação, rotas, captions e microcopy em caixa alta."
+      },
+      "control-editorial": {
+        "displayName": "Control Editorial",
+        "purpose": "CTAs e ações que preservam calor editorial."
+      },
+      "form-title": {
+        "displayName": "Form Title",
+        "purpose": "Legends e labels principais do formulário."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-overlap",
+        "value": "drop-shadow(16px 10px 25px rgba(7, 47, 69, 0.08))",
+        "purpose": "Única sombra ambiental: separa o recorte de papel do hero da fotografia."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-tide",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing principal para reveals, setas, menu e trocas de fotografia."
+      },
+      {
+        "name": "state-fast",
+        "value": "220ms ease-out",
+        "purpose": "Foco, cor e seleção em campos e opções."
+      },
+      {
+        "name": "state-standard",
+        "value": "250ms ease-out",
+        "purpose": "Inversão de CTA e mudanças de texto."
+      },
+      {
+        "name": "reveal-up",
+        "value": "920ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada única de blocos visíveis no scroll."
+      },
+      {
+        "name": "intro-passage",
+        "value": "text 1500ms; opacity 850ms; clip-path 1000ms; cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Frase inicial e saída única da introdução."
+      },
+      {
+        "name": "image-breathe",
+        "value": "850ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Troca de imagem na lista de experiências."
+      },
+      {
+        "name": "scroll-drift",
+        "value": "120ms linear",
+        "purpose": "Parallax fotográfico e deslocamento do rail ligados ao scroll."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Substitui animações e transições quando o usuário pede redução de movimento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1050px"
+      },
+      {
+        "name": "stack-and-menu",
+        "value": "800px"
+      },
+      {
+        "name": "gallery-motion-cutoff",
+        "value": "760px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Editorial Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-link",
+      "description": "Wordmark editorial, links em hairline e CTA de orçamento.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navegação de exemplo\"><a class=\"ds-wordmark\" href=\"#\"><span>Grupo</span><strong>Santorini</strong><svg viewBox=\"0 0 80 18\" aria-hidden=\"true\"><path d=\"M1 9c13-10 25-10 39 0s26 10 39 0\"/></svg></a><div class=\"ds-nav-links\"><a class=\"ds-nav-link\" href=\"#\">Espaços</a><a class=\"ds-nav-link\" href=\"#\">Experiências</a><a class=\"ds-nav-link ds-nav-cta\" href=\"#\">Orçamento<svg viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.25rem 1.5rem;color:var(--ink-deep,#082f45);background:rgba(241,233,221,.96);border-bottom:1px solid rgba(1,64,94,.18)}.ds-wordmark{position:relative;display:flex;align-items:baseline;gap:.5rem;color:var(--ink,#01405e);text-decoration:none;white-space:nowrap}.ds-wordmark span{font:600 .66rem/1.4 var(--sans,Manrope,'Segoe UI',sans-serif);letter-spacing:.42em;text-transform:uppercase}.ds-wordmark strong{font:500 2rem/1 var(--display,'Cormorant Garamond',Georgia,serif);letter-spacing:.08em;text-transform:uppercase}.ds-wordmark svg{position:absolute;top:100%;left:5.2rem;width:3.4rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.1}.ds-nav-links{display:flex;align-items:center;gap:2rem}.ds-nav-link{position:relative;color:inherit;font:600 .72rem/1.4 var(--sans,Manrope,'Segoe UI',sans-serif);letter-spacing:.14em;text-decoration:none;text-transform:uppercase}.ds-nav-link:not(.ds-nav-cta)::after{content:'';position:absolute;right:0;bottom:-.55rem;left:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 320ms cubic-bezier(.16,1,.3,1)}.ds-nav-link:hover::after,.ds-nav-link:focus-visible::after{transform:scaleX(1);transform-origin:left}.ds-nav-link:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}.ds-nav-cta{display:inline-flex;align-items:center;gap:.65rem;padding-bottom:.35rem;border-bottom:1px solid currentColor}.ds-nav-cta svg{width:1.75rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.25;transition:transform 300ms cubic-bezier(.16,1,.3,1)}.ds-nav-cta:hover svg,.ds-nav-cta:focus-visible svg{transform:translateX(.4rem)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal marinha sobre papel, com inversão contida.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Planejar meu evento<svg viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:2.5rem;min-width:17.5rem;padding:1.15rem 1.35rem;color:var(--white,#fffdf8);background:var(--ink,#01405e);border:1px solid var(--ink,#01405e);border-radius:0;font:400 1.25rem/1 var(--display,'Cormorant Garamond',Georgia,serif);text-decoration:none;transition:color 250ms ease-out,background-color 250ms ease-out}.ds-btn-primary svg{width:1.75rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;transition:transform 300ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover,.ds-btn-primary:focus-visible{color:var(--ink,#01405e);background:var(--paper-soft,#f5eee4)}.ds-btn-primary:hover svg,.ds-btn-primary:focus-visible svg{transform:translateX(.4rem)}.ds-btn-primary:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Experience Selector",
+      "kind": "button",
+      "refersTo": "event-selector",
+      "description": "Lista serifada de possibilidades sobre o campo noturno.",
+      "html": "<div class=\"ds-event-list\" role=\"group\" aria-label=\"Tipos de celebração\"><button class=\"ds-event-button ds-active\" type=\"button\" aria-pressed=\"true\"><span>Casamento</span><svg viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></button><button class=\"ds-event-button\" type=\"button\" aria-pressed=\"false\"><span>Aniversário</span><svg viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></button><button class=\"ds-event-button\" type=\"button\" aria-pressed=\"false\"><span>Evento empresarial</span><svg viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-event-list{padding:1rem 1.5rem;background:var(--night,#062c42);border-top:1px solid rgba(245,238,228,.25)}.ds-event-button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;color:rgba(245,238,228,.74);background:transparent;border:0;border-bottom:1px solid rgba(245,238,228,.2);border-radius:0;cursor:pointer;font:400 clamp(1.35rem,2vw,2rem)/1 var(--display,'Cormorant Garamond',Georgia,serif);text-align:left;transition:color 250ms ease-out,padding 300ms cubic-bezier(.16,1,.3,1)}.ds-event-button svg{width:1.75rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.25;opacity:0;transform:translateX(-.5rem);transition:transform 300ms cubic-bezier(.16,1,.3,1),opacity 250ms ease-out}.ds-event-button:hover,.ds-event-button:focus-visible,.ds-event-button.ds-active{padding-left:.8rem;color:var(--white,#fffdf8)}.ds-event-button:hover svg,.ds-event-button:focus-visible svg,.ds-event-button.ds-active svg{opacity:1;transform:translateX(0)}.ds-event-button:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Choice Tile",
+      "kind": "chip",
+      "refersTo": "choice-tile",
+      "description": "Opção quadrada de formulário construída com hairlines.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"celebracao\" checked/><span>Casamento</span></label>",
+      "css": ".ds-choice{position:relative;min-height:4.5rem;display:grid;place-items:center;padding:.75rem;color:rgba(245,238,228,.72);background:var(--night,#062c42);border:1px solid rgba(245,238,228,.25);border-radius:0;cursor:pointer;font:600 .72rem/1.4 var(--sans,Manrope,'Segoe UI',sans-serif);letter-spacing:.09em;text-align:center;text-transform:uppercase;transition:color 220ms ease-out,background-color 220ms ease-out}.ds-choice input{position:absolute;width:1px;height:1px;opacity:0}.ds-choice:hover,.ds-choice:focus-within,.ds-choice:has(input:checked){color:var(--night,#062c42);background:var(--paper-soft,#f5eee4)}.ds-choice:focus-within{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Campo aberto sobre marinho, definido por label serifado e regra inferior.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Como podemos chamar você?</label><input id=\"ds-name\" name=\"name\" type=\"text\" placeholder=\"Seu nome\"/><p class=\"ds-field-error\" aria-live=\"polite\">Conte como podemos chamar você.</p></div>",
+      "css": ".ds-field{padding:1.25rem 1.5rem;color:var(--paper-soft,#f5eee4);background:var(--night,#062c42)}.ds-field label{display:block;margin-bottom:1rem;font:400 1.55rem/1 var(--display,'Cormorant Garamond',Georgia,serif)}.ds-field input{width:100%;padding:.8rem 0;color:var(--paper-soft,#f5eee4);background:transparent;border:0;border-bottom:1px solid rgba(245,238,228,.45);border-radius:0;outline:none;caret-color:var(--coral,#d9a697);font:400 1rem/1.75 var(--sans,Manrope,'Segoe UI',sans-serif);transition:border-color 220ms ease-out}.ds-field input::placeholder{color:rgba(245,238,228,.72)}.ds-field input:focus{border-bottom-color:var(--paper-soft,#f5eee4)}.ds-field input:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}.ds-field input[aria-invalid='true']{border-bottom-color:var(--error,#ffd6cc)}.ds-field-error{display:none;margin:.55rem 0 0;color:var(--error,#ffd6cc);font:400 .76rem/1.45 var(--sans,Manrope,'Segoe UI',sans-serif)}.ds-field input[aria-invalid='true']+.ds-field-error{display:block}"
+    },
+    {
+      "name": "WhatsApp Submit Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "Ação final clara sobre noite marinha, explicitamente um handoff.",
+      "html": "<button class=\"ds-submit\" type=\"button\"><span><svg class=\"ds-whatsapp\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20.4 3.6A11.8 11.8 0 0 0 1.8 17.8L.2 23.7l6-1.6A11.8 11.8 0 0 0 23.7 12c0-3.2-1.2-6.1-3.3-8.4Z\"/><path d=\"M8.1 6.7c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.5l1.1 2.6c.1.4.1.6-.1.8l-.8 1c-.2.2-.3.4-.1.7.7 1.3 1.7 2.4 3 3.2.3.2.5.1.7-.1l1-1.2c.2-.3.5-.3.8-.2l2.7 1.3c.3.2.5.3.5.6 0 .4-.2 2-1.4 2.8-.8.6-1.8.8-2.7.6-1-.2-2.3-.7-4-1.7-3.4-2-5.6-5.6-5.7-5.8-.1-.2-1.4-2-.1-3.9.7-1 1.5-1.4 1.9-1.4Z\"/></svg>Abrir conversa no WhatsApp</span><svg class=\"ds-arrow\" viewBox=\"0 0 28 16\" aria-hidden=\"true\"><path d=\"M1 8h24M18 1l7 7-7 7\"/></svg></button>",
+      "css": ".ds-submit{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.4rem;color:var(--night,#062c42);background:var(--paper-soft,#f5eee4);border:1px solid var(--paper-soft,#f5eee4);border-radius:0;cursor:pointer;font:600 1rem/1.4 var(--sans,Manrope,'Segoe UI',sans-serif);transition:color 220ms ease-out,background-color 220ms ease-out}.ds-submit>span{display:flex;align-items:center;gap:.8rem}.ds-submit svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ds-whatsapp{width:1.35rem;height:1.35rem;stroke-width:1.45}.ds-arrow{width:1.75rem;height:1rem;stroke-width:1.25;transition:transform 300ms cubic-bezier(.16,1,.3,1)}.ds-submit:hover,.ds-submit:focus-visible{color:var(--paper-soft,#f5eee4);background:var(--night,#062c42)}.ds-submit:hover>.ds-arrow,.ds-submit:focus-visible>.ds-arrow{transform:translateX(.4rem)}.ds-submit:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Editorial Media Plane",
+      "kind": "custom",
+      "refersTo": "media-plane",
+      "description": "Fotografia flush, quadrada e factual com caption marinha.",
+      "html": "<figure class=\"ds-media\"><img src=\"/images/blue-door-couple.jpg\" alt=\"Casal em frente à arquitetura branca com portas azuis\"/><figcaption>Azul, luz e horizonte</figcaption></figure>",
+      "css": ".ds-media{position:relative;width:min(100%,24rem);height:32rem;margin:0;overflow:hidden;background:var(--paper-deep,#e8ddcf);border-radius:0}.ds-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.9);transition:filter 450ms ease-out,transform 650ms cubic-bezier(.16,1,.3,1)}.ds-media figcaption{position:absolute;right:1.4rem;bottom:1.2rem;padding:.6rem .75rem;color:var(--white,#fffdf8);background:rgba(1,64,94,.82);font:600 .62rem/1.4 var(--sans,Manrope,'Segoe UI',sans-serif);letter-spacing:.22em;text-transform:uppercase}.ds-media:hover img{filter:saturate(1.05);transform:scale(1.018)}.ds-media:focus-within{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Tide Divider",
+      "kind": "custom",
+      "refersTo": "tide-divider",
+      "description": "Assinatura linear que conecta progresso e transições de seção.",
+      "html": "<svg class=\"ds-tide\" viewBox=\"0 0 1600 92\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"ds-route\" d=\"M0 49c158 37 294-24 442-4 145 20 226 44 377 5 145-38 248 20 389 5 139-15 258-58 392-12\"/><path d=\"M210 35v28M520 35v28M810 35v28M1120 35v28M1400 35v28\"/></svg>",
+      "css": ".ds-tide{display:block;width:100%;height:5.75rem;color:var(--ink,#01405e);fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}.ds-tide .ds-route{stroke-dasharray:1650;stroke-dashoffset:1150;transition:stroke-dashoffset 920ms cubic-bezier(.16,1,.3,1)}.ds-tide:hover .ds-route{stroke-dashoffset:0}.ds-tide:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    },
+    {
+      "name": "Grupo Santorini Seal",
+      "kind": "custom",
+      "refersTo": "brand-seal",
+      "description": "Selo circular autoral em hairline de latão.",
+      "html": "<svg class=\"ds-seal\" viewBox=\"0 0 130 130\" aria-hidden=\"true\"><circle cx=\"65\" cy=\"65\" r=\"56\"/><text x=\"65\" y=\"35\" text-anchor=\"middle\">GRUPO</text><path d=\"M34 65c10-9 20-9 31 0s21 9 31 0\"/><path d=\"M34 73c10-9 20-9 31 0s21 9 31 0\"/><text x=\"65\" y=\"105\" text-anchor=\"middle\">SANTORINI</text></svg>",
+      "css": ".ds-seal{display:block;width:7.25rem;height:7.25rem;color:var(--brass,#b09060);fill:none;stroke:currentColor;stroke-width:1}.ds-seal text{fill:currentColor;stroke:none;font:600 8px/1 var(--sans,Manrope,'Segoe UI',sans-serif);letter-spacing:3px}.ds-seal:hover{color:var(--ink,#01405e)}.ds-seal:focus-visible{outline:2px solid var(--coral,#d9a697);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Caderno de Marés",
+    "overview": "O sistema traduz a elegância de um caderno editorial tocado pela maré. Papel de algodão quente, azul-marinho, fotografia sea-glass, hairlines de latão e serif editorial compõem um mundo calmo, romântico, praiano e sofisticado, sem recorrer a clichês náuticos. A densidade é baixa e contemplativa: fotografia real cria o encanto; tipografia, papel e linhas finas organizam a leitura.\n\nA composição aprovada, Horizonte Contínuo, conduz a landing page por uma sequência deliberada: encanto inicial, dois espaços, possibilidades, fragmentos e orçamento. O primeiro viewport pertence à fotografia principal; um dock de papel curvo recebe headline e CTA, a linha de maré cruza a dobra, e “Dois espaços, duas propostas.” já entra no campo visual. A identidade permanece editorial mesmo quando passa do papel diurno ao campo noturno do formulário.\n\nEste registro carboniza a implementação Caderno de Marés, grounded form 1 of 7, composição Horizonte Contínuo, seed 44de60a7. A revisão final Impeccable classificou a superfície como SHIP.",
+    "keyCharacteristics": [
+      "Fotografia real e luminosa domina antes que a copy explique.",
+      "Papel quente e azul-marinho alternam planos contínuos, nunca cartões genéricos.",
+      "Cormorant Garamond dá voz editorial; Manrope mantém navegação e dados precisos.",
+      "Uma única linha de maré conecta revelação, progresso, fotografia e passagem ao formulário.",
+      "Hairlines, controles quadrados e acentos raros de latão/coral preservam contenção."
+    ],
+    "rules": [
+      {
+        "name": "The One Tide Rule",
+        "body": "A linha de maré é o único sistema decorativo global; ela organiza transições e progresso, sem competir com a fotografia.",
+        "section": "overview"
+      },
+      {
+        "name": "The Paper-and-Ink Rule",
+        "body": "Papel quente e azul-marinho sustentam a maior parte de cada tela; vidro-do-mar, latão e coral aparecem como acentos raros e funcionais.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Gradient Rule",
+        "body": "Campos de cor são planos. Variação vem da fibra do papel, da fotografia e da transparência controlada, nunca de gradientes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Editorial Contrast Rule",
+        "body": "Cormorant Garamond fala em títulos e momentos; Manrope organiza navegação, dados e ação. Não troque seus papéis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Horizon Rule",
+        "body": "Fotografia e papel formam planos contínuos e assimétricos; o dock do hero é um recorte arquitetônico, nunca um cartão flutuante.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-by-Default Rule",
+        "body": "Controles e superfícies permanecem planos; profundidade vem de fotografia, textura, recorte e sobreposição.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Control Rule",
+        "body": "Botões, campos, seletores e planos de imagem usam cantos retos; círculos ficam reservados ao selo e aos pontos de progresso.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tide Motion Rule",
+        "body": "Movimento é lento, direcional e ligado à passagem da maré; não espalhe loops, bounces ou ornamentos animados pela interface.",
+        "section": "components"
+      },
+      {
+        "name": "The Honest Handoff Rule",
+        "body": "O formulário apenas compõe uma mensagem e abre o WhatsApp 5598988856889; nunca descreva isso como envio, salvamento, disponibilidade ou reserva confirmada.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do deixe a fotografia real provar atmosfera e escala antes de adicionar explicação.",
+      "Do preserve a imagem principal do usuário como cleanup/upscale fiel, com recorte sem chrome social e proveniência embutida.",
+      "Do mantenha papel quente, campos planos, textura de fibra discreta, hairlines de 1px e grandes áreas de respiro.",
+      "Do use a linha de maré como único sistema decorativo global e mantenha selo/botânicos subordinados.",
+      "Do preserve a sequência da landing page: encanto → dois espaços → possibilidades → fragmentos → orçamento.",
+      "Do mantenha o formulário honesto, acessível por teclado e explícito sobre abrir o WhatsApp sem salvar ou confirmar reserva.",
+      "Do registre origem, data de observação ou prompt de todo novo raster em metadata, sidecar e public/images/ASSETS.md."
+    ],
+    "donts": [
+      "Don't introduza gradientes, glassmorphism, sombras de UI, pills, radius genérico ou grids de cards arredondados.",
+      "Don't transforme a composição em template centralizado de casamento de luxo ou em coleção de blocos simétricos.",
+      "Don't use âncoras, timões, conchas, barcos, bússolas ou outros clichês náuticos como decoração recorrente.",
+      "Don't substitua fotografia real por ilhas stock genéricas, nem recoloque interface social, moldura de dispositivo ou browser.",
+      "Don't invente logo, preços, capacidades, endereço, depoimentos, parceiros, prêmios ou disponibilidade.",
+      "Don't faça coral ou latão dominar uma tela; a raridade desses acentos é parte do refinamento.",
+      "Don't dependa de movimento, hover ou cor isolada para comunicar conteúdo, estado ou erro."
+    ]
+  }
+}
