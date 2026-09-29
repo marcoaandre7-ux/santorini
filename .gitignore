@@ -1,6 +1,7 @@
 .vercel
 node_modules/
 dist/
+.impeccable/media-tools/
 .env
 .env.*
 !.env.example

@@ -36,7 +36,7 @@ body {
   margin: 0;
   min-width: 320px;
   background-color: var(--paper);
-  background-image: url('/images/paper-texture.png');
+  background-image: url('/images/paper-texture-web.jpg');
   background-size: 720px 720px;
   color: var(--ink-deep);
   overflow-x: clip;
@@ -192,12 +192,10 @@ p {
   from {
     opacity: 0;
     transform: translateY(2rem);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -1509,7 +1507,7 @@ body:not(.is-past-intro) .venue-site .site-header {
     padding: 7rem var(--page-gutter) 4rem;
     color: var(--ink);
     background-color: var(--paper);
-    background-image: url('/images/paper-texture.png');
+    background-image: url('/images/paper-texture-web.jpg');
     background-size: 720px;
     opacity: 0;
     visibility: hidden;

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import usePresentation from './usePresentation';
+import './budget-ux.css';
 import '@fontsource/cormorant-garamond/latin-400.css';
 import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
@@ -156,19 +158,25 @@ function Intro({ isGarden }) {
   );
 }
 
-function Hero({ isGarden }) {
+function Hero({ isGarden, presentation }) {
   return (
     <section className={`hero ${isGarden ? 'hero-garden' : 'hero-sea'}`} id="inicio" aria-labelledby="hero-title">
       <div className="hero-stage">
         <video
           className={`hero-wave-video ${isGarden ? 'hero-leaf-video' : 'hero-sea-video'}`}
-          src={isGarden ? '/images/leaves-to-paper.mp4' : '/images/wave-to-paper.mp4'}
+          src={isGarden ? '/images/leaves-to-paper-web.mp4' : '/images/wave-to-paper-web.mp4'}
+          poster={isGarden ? '/images/leaves-poster.jpg' : '/images/wave-poster.jpg'}
           muted
+          autoPlay
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
         />
         <div className="hero-paper-finish" aria-hidden="true" />
+        {presentation !== 'done' && <div className="presentation-controls">
+          {presentation === 'blocked' && <button type="button" onClick={() => document.querySelector('.hero').dispatchEvent(new Event('presentation-play'))}>Reproduzir apresentação</button>}
+          <button type="button" onClick={() => document.querySelector('.hero').dispatchEvent(new Event('presentation-skip'))}>Pular apresentação <ArrowIcon /></button>
+        </div>}
         <svg className="hero-paper" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 325c114 55 203 38 296 75 113 45 103 123 214 159 120 39 203 5 300 43 92 36 134 98 190 139V1000H0Z" />
         </svg>
@@ -358,16 +366,37 @@ function formatDate(value) {
 }
 
 function BudgetForm({ isGarden }) {
-  const [formData, setFormData] = useState({
+  const draftKey = `santorini-budget-${isGarden ? 'garden' : 'sea'}`;
+  const [formData, setFormData] = useState(() => {
+    const defaults = {
     eventType: '',
     guests: '',
     date: '',
     time: '',
     flexible: false,
-    space: '',
+    space: isGarden ? 'Quintal Santorini' : 'Santorini — à beira-mar',
     name: '',
     notes: '',
+    };
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
+      if (!draft || typeof draft !== 'object' || Array.isArray(draft)) return defaults;
+      const restored = { ...defaults };
+      for (const key of Object.keys(defaults)) {
+        if (typeof draft[key] === typeof defaults[key]) restored[key] = draft[key];
+      }
+      if (!eventChoices.some((choice) => choice.value === restored.eventType)) restored.eventType = '';
+      if (!['Quero conhecer os dois', 'Santorini — à beira-mar', 'Quintal Santorini'].includes(restored.space)) restored.space = defaults.space;
+      if (restored.date && (!/^\d{4}-\d{2}-\d{2}$/.test(restored.date) || Number.isNaN(new Date(`${restored.date}T12:00:00`).getTime()))) restored.date = '';
+      return restored;
+    } catch { return defaults; }
   });
+  const [step, setStep] = useState(1);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const formRef = useRef(null);
+  useEffect(() => {
+    try { sessionStorage.setItem(draftKey, JSON.stringify(formData)); } catch { /* Private browsing may disable storage. */ }
+  }, [draftKey, formData]);
   const [errors, setErrors] = useState({});
   const today = useMemo(() => {
     const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
@@ -375,28 +404,39 @@ function BudgetForm({ isGarden }) {
   }, []);
 
   const update = (field, value) => {
+    setWhatsappUrl('');
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: '' }));
   };
 
-  const validate = () => {
+  const validate = (all = false) => {
     const next = {};
     if (!formData.eventType) next.eventType = 'Escolha o tipo de celebração.';
-    if (!formData.guests || Number(formData.guests) < 1) next.guests = 'Informe uma estimativa de convidados.';
-    if (!formData.date) next.date = 'Escolha uma data desejada.';
-    if (!formData.time) next.time = 'Informe o horário aproximado.';
-    if (!formData.space) next.space = 'Escolha um espaço ou deixe os dois em aberto.';
-    if (formData.name.trim().length < 2) next.name = 'Conte como podemos chamar você.';
+    if (!/^\d+$/.test(formData.guests) || !Number.isSafeInteger(Number(formData.guests)) || Number(formData.guests) < 1) next.guests = 'Informe um número inteiro de convidados, maior que zero.';
+    if (formData.date) {
+      const parsed = new Date(`${formData.date}T12:00:00`);
+      const valid = /^\d{4}-\d{2}-\d{2}$/.test(formData.date) && !Number.isNaN(parsed.getTime()) && parsed.getFullYear() === Number(formData.date.slice(0, 4)) && parsed.getMonth() + 1 === Number(formData.date.slice(5, 7)) && parsed.getDate() === Number(formData.date.slice(8, 10));
+      if (!valid || formData.date < today) next.date = 'Escolha uma data válida a partir de hoje ou deixe a definir.';
+    }
+    if (all && formData.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(formData.time)) next.time = 'Informe um horário válido ou deixe a definir.';
+    if (all && !formData.space) next.space = 'Escolha um espaço ou deixe os dois em aberto.';
+    if (all && formData.name.trim().length < 2) next.name = 'Conte como podemos chamar você.';
     setErrors(next);
     return next;
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const nextErrors = validate();
+    const nextErrors = validate(step === 2);
     if (Object.keys(nextErrors).length) {
       const first = Object.keys(nextErrors)[0];
-      document.querySelector(`[name="${first}"]`)?.focus();
+      if (step === 2 && ['eventType', 'guests', 'date'].includes(first)) setStep(1);
+      requestAnimationFrame(() => formRef.current?.querySelector(`[name="${first}"]`)?.focus());
+      return;
+    }
+    if (step === 1) {
+      setStep(2);
+      requestAnimationFrame(() => formRef.current?.querySelector('#space')?.focus());
       return;
     }
 
@@ -408,17 +448,19 @@ function BudgetForm({ isGarden }) {
       `Espaço de interesse: ${formData.space}`,
       `Quantidade estimada de convidados: ${formData.guests}`,
       `Data desejada: ${formatDate(formData.date)}${formData.flexible ? ' (data flexível)' : ''}`,
-      `Horário aproximado: ${formData.time}`,
+      `Horário aproximado: ${formData.time || 'a definir'}`,
       `O que estou imaginando: ${formData.notes.trim() || 'Ainda quero descobrir com vocês.'}`,
       '',
       'Vi o site e gostaria de conversar sobre disponibilidade e proposta.',
     ].join('\n');
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <section className="budget" id="orcamento" aria-labelledby="budget-title">
+    <section className="budget budget-ux" id="orcamento" aria-labelledby="budget-title">
       <BotanicalBranch className="budget-botanical" />
       <div className="budget-intro reveal">
         <h2 id="budget-title">{isGarden ? <>Vamos cultivar<br />o seu encontro.</> : <>Vamos encontrar<br />a sua maré.</>}</h2>
@@ -434,7 +476,9 @@ function BudgetForm({ isGarden }) {
         </div>
       </div>
 
-      <form className="budget-form reveal" onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} className="budget-form reveal" onSubmit={handleSubmit} noValidate>
+        <p className="budget-step" aria-live="polite">Etapa {step} de 2 · {step === 1 ? 'Sua celebração' : 'Últimos detalhes'}</p>
+        <div hidden={step !== 1}>
         <fieldset className="form-group">
           <legend>Qual celebração você imagina?</legend>
           <div className="event-type-grid">
@@ -451,9 +495,19 @@ function BudgetForm({ isGarden }) {
         <div className="form-pair">
           <div className="field">
             <label htmlFor="guests">Quantidade de pessoas</label>
-            <input id="guests" name="guests" type="number" min="1" max="2000" inputMode="numeric" placeholder="Ex.: 120" value={formData.guests} onChange={(event) => update('guests', event.target.value)} aria-invalid={Boolean(errors.guests)} aria-describedby={errors.guests ? 'guests-error' : undefined} />
+            <input id="guests" name="guests" type="number" min="1" step="1" inputMode="numeric" placeholder="Ex.: 120" value={formData.guests} onChange={(event) => update('guests', event.target.value)} aria-invalid={Boolean(errors.guests)} aria-describedby={errors.guests ? 'guests-error' : undefined} />
             {errors.guests && <p className="field-error" id="guests-error">{errors.guests}</p>}
           </div>
+        </div>
+        <div className="field">
+          <label htmlFor="date">Dia desejado <small>(opcional)</small></label>
+          <input id="date" name="date" type="date" min={today} value={formData.date} onChange={(event) => update('date', event.target.value)} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'date-error' : 'date-hint'} />
+          <p id="date-hint" className="budget-hint">{formData.date ? 'Pode mudar depois.' : 'Data a definir — tudo bem decidir depois.'}</p>
+          {formData.date && <button className="budget-text-button" type="button" onClick={() => update('date', '')}>Deixar data a definir</button>}
+          {errors.date && <p className="field-error" id="date-error">{errors.date}</p>}
+        </div>
+        </div>
+        <div hidden={step !== 2}>
           <div className="field">
             <label htmlFor="space">Espaço de interesse</label>
             <select id="space" name="space" value={formData.space} onChange={(event) => update('space', event.target.value)} aria-invalid={Boolean(errors.space)} aria-describedby={errors.space ? 'space-error' : undefined}>
@@ -464,20 +518,13 @@ function BudgetForm({ isGarden }) {
             </select>
             {errors.space && <p className="field-error" id="space-error">{errors.space}</p>}
           </div>
-        </div>
-
-        <div className="form-pair">
           <div className="field">
-            <label htmlFor="date">Dia desejado</label>
-            <input id="date" name="date" type="date" min={today} value={formData.date} onChange={(event) => update('date', event.target.value)} aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'date-error' : undefined} />
-            {errors.date && <p className="field-error" id="date-error">{errors.date}</p>}
-          </div>
-          <div className="field">
-            <label htmlFor="time">Horário aproximado</label>
+            <label htmlFor="time">Horário aproximado <small>(opcional)</small></label>
             <input id="time" name="time" type="time" value={formData.time} onChange={(event) => update('time', event.target.value)} aria-invalid={Boolean(errors.time)} aria-describedby={errors.time ? 'time-error' : undefined} />
+            <p className="budget-hint">{formData.time ? 'Uma estimativa já ajuda.' : 'Horário a definir — podemos conversar sobre isso.'}</p>
+            {formData.time && <button className="budget-text-button" type="button" onClick={() => update('time', '')}>Deixar horário a definir</button>}
             {errors.time && <p className="field-error" id="time-error">{errors.time}</p>}
           </div>
-        </div>
 
         <label className="check-field">
           <input type="checkbox" checked={formData.flexible} onChange={(event) => update('flexible', event.target.checked)} />
@@ -492,15 +539,18 @@ function BudgetForm({ isGarden }) {
         </div>
 
         <div className="field">
-          <label htmlFor="notes">O que não pode faltar?</label>
+          <label htmlFor="notes">O que não pode faltar? <small>(opcional)</small></label>
           <textarea id="notes" name="notes" rows="3" placeholder="Conte um pouco sobre o que você está imaginando" value={formData.notes} onChange={(event) => update('notes', event.target.value)} />
         </div>
+        </div>
 
+        {step === 2 && <button className="budget-text-button budget-back" type="button" onClick={() => { setStep(1); requestAnimationFrame(() => formRef.current?.querySelector('[name="eventType"]')?.focus()); }}>Voltar à celebração</button>}
         <button className="submit-button" type="submit">
-          <span><WhatsAppIcon /> Abrir conversa no WhatsApp</span>
+          <span>{step === 2 && <WhatsAppIcon />}{step === 1 ? 'Continuar para os detalhes' : 'Abrir conversa no WhatsApp'}</span>
           <ArrowIcon />
         </button>
-        <p className="form-note">Nenhum dado é salvo neste site. O envio do pedido não confirma disponibilidade ou reserva.</p>
+        {whatsappUrl && <p className="budget-fallback" role="status">Seu pedido está pronto. Se o WhatsApp não abriu, <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">abra a conversa aqui</a>. Confira a mensagem e toque em enviar no WhatsApp.</p>}
+        <p className="form-note">Seu rascunho fica temporariamente nesta aba, quando o navegador permite. Ao continuar, os dados preenchem uma mensagem no WhatsApp; você decide quando enviar. O pedido não confirma disponibilidade ou reserva.</p>
       </form>
     </section>
   );
@@ -568,115 +618,25 @@ function VenueApp({ isGarden }) {
     return () => revealObserver.disconnect();
   }, [isGarden]);
 
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hero = document.querySelector('.hero');
-    const waveVideo = document.querySelector('.hero-wave-video');
-    let frame = 0;
-    let mediaFrame = 0;
-    let waveTargetTime = 0;
-    let playbackBlocked = false;
-
-    const unlockWave = () => {
-      if (!waveVideo || reduced) return;
-      waveVideo.muted = true;
-      if (waveVideo.readyState < 2) waveVideo.load();
-      const attempt = waveVideo.play();
-      if (attempt) {
-        attempt
-          .then(() => { playbackBlocked = false; })
-          .catch(() => { playbackBlocked = true; });
-      }
-    };
-
-    const animateWave = () => {
-      if (waveVideo?.duration && !reduced) {
-        const difference = waveTargetTime - waveVideo.currentTime;
-
-        if (playbackBlocked && difference > 0.012) {
-          waveVideo.pause();
-          waveVideo.currentTime += Math.min(0.065, Math.max(0.014, difference * 0.12));
-        } else if (difference > 0.045) {
-          waveVideo.playbackRate = Math.max(0.5, Math.min(2.4, 0.55 + difference * 0.55));
-          if (waveVideo.paused) {
-            waveVideo.play().catch(() => { playbackBlocked = true; });
-          }
-        } else if (difference < -0.045) {
-          waveVideo.pause();
-          waveVideo.currentTime += Math.max(-0.075, difference * 0.16);
-        } else {
-          waveVideo.pause();
-          if (Math.abs(difference) > 0.008) waveVideo.currentTime = waveTargetTime;
-        }
-        hero?.style.setProperty('--hero-media-progress', String(waveVideo.currentTime / waveVideo.duration));
-      }
-      mediaFrame = window.requestAnimationFrame(animateWave);
-    };
-
-    const updateScroll = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      document.documentElement.style.setProperty('--page-progress', String(y / max));
-      setScrolled(y > 36);
-
-      const heroBottom = document.querySelector('.hero')?.getBoundingClientRect().bottom ?? 0;
-      const budgetRect = document.querySelector('.budget')?.getBoundingClientRect();
-      const budgetVisible = budgetRect ? budgetRect.top < window.innerHeight && budgetRect.bottom > 0 : false;
-      setFloatingHidden(heroBottom > 0 || budgetVisible);
-
-      if (hero) {
-        const heroRect = hero.getBoundingClientRect();
-        const travel = Math.max(1, hero.offsetHeight - window.innerHeight);
-        const heroProgress = Math.max(0, Math.min(1, -heroRect.top / travel));
-        const introEnd = 0.13;
-        const motionEnd = isGarden ? 0.78 : 0.76;
-        const introProgress = Math.max(0, Math.min(1, heroProgress / introEnd));
-        const transitionProgress = Math.max(0, Math.min(1, (heroProgress - introEnd) / (motionEnd - introEnd)));
-        hero.style.setProperty('--hero-progress', String(heroProgress));
-        hero.style.setProperty('--hero-media-progress-target', String(transitionProgress));
-        document.documentElement.style.setProperty('--intro-progress', String(introProgress));
-        document.body.classList.toggle('is-past-intro', heroProgress >= introEnd);
-        if (waveVideo?.duration && !reduced) {
-          waveTargetTime = Math.min(waveVideo.duration - 0.04, transitionProgress * waveVideo.duration);
-        }
-      }
-
-      if (!reduced) {
-        document.querySelectorAll('[data-parallax]').forEach((element) => {
-          const rect = element.getBoundingClientRect();
-          const strength = Number(element.dataset.parallax || 0);
-          const shift = (rect.top + rect.height / 2 - window.innerHeight / 2) * strength;
-          element.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
-        });
-
-      }
-    };
-    mediaFrame = window.requestAnimationFrame(animateWave);
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateScroll);
-    };
-    updateScroll();
-    window.addEventListener('touchstart', unlockWave, { passive: true, once: true });
-    window.addEventListener('pointerdown', unlockWave, { passive: true, once: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      window.removeEventListener('touchstart', unlockWave);
-      window.removeEventListener('pointerdown', unlockWave);
-      document.body.classList.remove('is-past-intro');
-      document.documentElement.style.removeProperty('--intro-progress');
-      if (frame) window.cancelAnimationFrame(frame);
-      if (mediaFrame) window.cancelAnimationFrame(mediaFrame);
-      waveVideo?.pause();
-    };
-  }, [isGarden]);
+  const presentation = usePresentation(isGarden, setScrolled, setFloatingHidden);
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', menuOpen);
-    return () => document.body.classList.remove('menu-open');
+    const button = document.querySelector('.menu-button');
+    const keydown = (event) => {
+      if (!menuOpen) return;
+      if (event.key === 'Escape') { setMenuOpen(false); button?.focus(); }
+      if (event.key === 'Tab') {
+        const items = [...document.querySelectorAll('.main-nav a'), button];
+        const first = items[0];
+        const last = items.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    if (menuOpen) document.querySelector('.main-nav a')?.focus();
+    window.addEventListener('keydown', keydown);
+    return () => { document.body.classList.remove('menu-open'); window.removeEventListener('keydown', keydown); };
   }, [menuOpen]);
 
   return (
@@ -686,7 +646,7 @@ function VenueApp({ isGarden }) {
       <Intro isGarden={isGarden} />
       <Header scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} isGarden={isGarden} />
       <main id="conteudo">
-        <Hero isGarden={isGarden} />
+        <Hero isGarden={isGarden} presentation={presentation} />
         <Spaces isGarden={isGarden} />
         <Experiences activeEvent={activeEvent} setActiveEvent={setActiveEvent} isGarden={isGarden} />
         <Gallery isGarden={isGarden} />
