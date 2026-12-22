@@ -36,7 +36,6 @@ body {
   margin: 0;
   min-width: 320px;
   background-color: var(--paper);
-  background-image: url('/images/paper-texture-web.jpg');
   background-size: 720px 720px;
   color: var(--ink-deep);
   overflow-x: clip;
@@ -176,7 +175,6 @@ p {
 
 .paper-section {
   background-color: var(--paper);
-  background-image: url('/images/paper-texture.png');
   background-size: 720px 720px;
 }
 
@@ -433,7 +431,6 @@ body:not(.is-past-intro) .venue-site .site-header {
   z-index: -1;
   inset: 0;
   background-color: var(--paper);
-  background-image: url('/images/paper-texture.png');
   background-size: 720px;
   opacity: clamp(0, calc((var(--hero-media-progress) - 0.76) * 10), 1);
   pointer-events: none;
@@ -1333,7 +1330,6 @@ body:not(.is-past-intro) .venue-site .site-header {
   padding: clamp(5rem, 8vw, 8rem) var(--page-gutter) 2rem;
   color: var(--ink-deep);
   background-color: var(--paper);
-  background-image: url('/images/paper-texture.png');
   background-size: 720px 720px;
 }
 
@@ -1507,7 +1503,6 @@ body:not(.is-past-intro) .venue-site .site-header {
     padding: 7rem var(--page-gutter) 4rem;
     color: var(--ink);
     background-color: var(--paper);
-    background-image: url('/images/paper-texture-web.jpg');
     background-size: 720px;
     opacity: 0;
     visibility: hidden;
@@ -1900,7 +1895,6 @@ body:not(.is-past-intro) .venue-site .site-header {
   padding: 2.2rem 3rem;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: url('/images/paper-texture.png');
   background-size: 720px;
   text-align: center;
   transform: translate(-50%, -50%);
@@ -1938,8 +1932,6 @@ body:not(.is-past-intro) .venue-site .site-header {
 }
 
 .gateway-choice:hover::before { background: rgba(4, 34, 35, 0.16); }
-.gateway-sea { background-image: url('/images/hero-ceremony-hd.png'); }
-.gateway-garden { background-image: url('/images/quintal-hero.jpg'); }
 .gateway-choice > * { position: relative; z-index: 1; }
 .gateway-choice > span { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; }
 .gateway-choice > strong { margin-top: 0.5rem; font-family: var(--display); font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 400; line-height: 0.9; }
